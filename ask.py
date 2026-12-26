@@ -5,14 +5,17 @@ queries written in advance, and shows where the number comes from. The model nev
 and never writes the number.
 """
 import json
+import os
+import shlex
 import sqlite3
+import subprocess
 import sys
 import urllib.request
 from datetime import date
 from pathlib import Path
 
 DB = Path(__file__).with_name("hotel.db")
-MODEL = "qwen3.5:4b"  # runs on my own computer with Ollama
+MODEL = os.environ.get("MODEL_NAME", "qwen3.5:4b")  # runs on my own computer with Ollama
 
 PERIODS = {  # first day, and the first day after the period
     "september_2026": ("2026-09-01", "2026-10-01"),
@@ -52,8 +55,12 @@ If no metric answers the question, or the period is not in the list, send {"metr
 
 def ask_model(question):
     """Sends the question to the model and returns its text."""
-    body = {"model": MODEL, "stream": False, "think": False, "options": {"temperature": 0},
-            "messages": [{"role": "system", "content": PROMPT}, {"role": "user", "content": question}]}
+    messages = [{"role": "system", "content": PROMPT}, {"role": "user", "content": question}]
+    command = os.environ.get("MODEL_COMMAND")  # any program that reads a prompt and prints the answer
+    if command:
+        prompt = "\n\n".join(f"{m['role']}: {m['content']}" for m in messages)
+        return subprocess.run(shlex.split(command), input=prompt, capture_output=True, text=True, timeout=600, check=True).stdout
+    body = {"model": MODEL, "stream": False, "think": False, "options": {"temperature": 0}, "messages": messages}
     request = urllib.request.Request("http://localhost:11434/api/chat", json.dumps(body).encode(),
                                      {"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=120) as response:

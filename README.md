@@ -16,7 +16,7 @@ It does not answer follow-up questions or compare two periods.
 
 ## Results
 
-Not measured yet.
+With Claude Haiku the right metric and period came back in 12 of 12 questions. No wrong number was shown and no question was refused without a reason. The output is in `results/01-first-run.txt`.
 
 `evaluate.py` runs the 12 questions in `cases.json` (4 of them have no answer here) and counts right choices, wrong numbers shown and needless refusals.
 
@@ -32,7 +32,7 @@ python3 evaluate.py
 python3 test_ask.py
 ```
 
-The model runs on your own computer, so no data leaves it.
+By default the model runs on your own computer, so no data leaves it. To use another one, set `MODEL_COMMAND` to a program that reads a prompt and prints the answer. The results above were measured that way.
 
 ## Who did what
 

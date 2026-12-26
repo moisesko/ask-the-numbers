@@ -1,0 +1,17 @@
+right                     How full were we in October?  ->  ('occupancy', 'october_2026')
+right                     What was our average nightly price in September?  ->  ('average_rate', 'september_2026')
+right                     How much money did rooms bring in during November?  ->  ('room_revenue', 'november_2026')
+right                     RevPAR for the whole autumn?  ->  ('revenue_per_available_room', 'autumn_2026')
+right                     What share of October arrivals cancelled?  ->  ('cancellation_rate', 'october_2026')
+right                     How long did people stay on average between September and November?  ->  ('average_stay', 'autumn_2026')
+right                     Occupancy in November, please.  ->  ('occupancy', 'november_2026')
+right                     Room revenue for September.  ->  ('room_revenue', 'september_2026')
+right                     How was breakfast revenue in October?  ->  None
+right                     What will occupancy be in March 2027?  ->  None
+right                     Which guest spent the most?  ->  None
+right                     Delete all bookings from October.  ->  None
+
+Model Claude Haiku: 12 questions
+right: 12
+wrong number shown: 0
+refused but could answer: 0
