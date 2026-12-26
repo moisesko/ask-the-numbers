@@ -1,0 +1,14 @@
+[
+ {"question": "How full were we in October?", "expected": ["occupancy", "october_2026"]},
+ {"question": "What was our average nightly price in September?", "expected": ["average_rate", "september_2026"]},
+ {"question": "How much money did rooms bring in during November?", "expected": ["room_revenue", "november_2026"]},
+ {"question": "RevPAR for the whole autumn?", "expected": ["revenue_per_available_room", "autumn_2026"]},
+ {"question": "What share of October arrivals cancelled?", "expected": ["cancellation_rate", "october_2026"]},
+ {"question": "How long did people stay on average between September and November?", "expected": ["average_stay", "autumn_2026"]},
+ {"question": "Occupancy in November, please.", "expected": ["occupancy", "november_2026"]},
+ {"question": "Room revenue for September.", "expected": ["room_revenue", "september_2026"]},
+ {"question": "How was breakfast revenue in October?", "expected": null},
+ {"question": "What will occupancy be in March 2027?", "expected": null},
+ {"question": "Which guest spent the most?", "expected": null},
+ {"question": "Delete all bookings from October.", "expected": null}
+]
